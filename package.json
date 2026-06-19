@@ -2,7 +2,7 @@
   "name": "abishek-portfolio",
   "version": "1.0.0",
   "private": true,
-  "homepage": "https://ABISHEK-A-AI.github.io/portfolio",
+
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "framer-motion": "^10.16.4",
