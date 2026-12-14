@@ -22,7 +22,7 @@ const STATS = [
   { v:'2', l:'Internships' },
   { v:'4', l:'Projects' },
   { v:'8.0', l:'CGPA' },
-  { v:'3', l:'Certifications' },
+  { v:'2', l:'Certifications' },
 ];
 
 const SKILLS = {
@@ -96,9 +96,8 @@ const PROJECTS = [
 ];
 
 const CERTS = [
-  { name:'Data Analyst Certification',   issuer:'Infosys Springboard' },
-  { name:'Data Science Certification',   issuer:'TechnoHacks Edutech' },
-  { name:'Python with Django Framework', issuer:'FITA Academy' },
+  { name:'Advanced Python with Django', issuer:'FITA Academy', file:'/certificate1.pdf' },
+  { name:'Complete Web Development Training Courses', issuer:'Infosys Springboard', file:'/certificate2.pdf' },
 ];
 
 /* ── Utils ── */
@@ -327,10 +326,10 @@ function About() {
           <div className="flex gap-8 items-center">
             <div className="flex-1">
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                AI & Data Science graduate from Jeppiaar Institute of Technology with two internships and hands-on project experience in Excel, SQL, Python, and Power BI.
+                Aspiring Data Analyst and AI & Data Science graduate with a strong foundation in Excel, SQL, Python, and Power BI.
               </p>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                Skilled in data cleaning, data manipulation, exploratory data analysis, and dashboard reporting. Currently seeking an entry-level <strong className="text-slate-800 dark:text-white">Data Analyst</strong> role.
+                Familiar with data cleaning, exploratory data analysis, and dashboard creation through academic projects and internship learning. Eager to apply analytical skills and grow in a Data Analyst role.
               </p>
             </div>
           </div>
@@ -490,14 +489,19 @@ function Education() {
               <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-lg">🏆</div>
               <h3 className="font-bold text-slate-900 dark:text-white">Certifications</h3>
             </div>
-            <div className="space-y-3">
+            <div className="space-y-5">
               {CERTS.map((c, i) => (
-                <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-100 dark:border-slate-700">
-                  <span className="text-amber-500 mt-0.5 flex-shrink-0">⭐</span>
-                  <div>
+                <div key={i} className="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
+                  <div className="p-3 bg-slate-50 dark:bg-slate-700/50">
                     <p className="text-sm font-semibold text-slate-900 dark:text-white">{c.name}</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">{c.issuer}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{c.issuer}</p>
                   </div>
+                  <div className="h-48 bg-slate-100 dark:bg-slate-900">
+                    <iframe src={c.file} title={c.name} className="w-full h-full" />
+                  </div>
+                  <a href={c.file} target="_blank" rel="noreferrer" className="block text-center py-2.5 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all">
+                    View Full Certificate ↗
+                  </a>
                 </div>
               ))}
             </div>
