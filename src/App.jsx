@@ -22,7 +22,7 @@ const STATS = [
   { v:'2', l:'Internships' },
   { v:'4', l:'Projects' },
   { v:'8.0', l:'CGPA' },
-  { v:'2', l:'Certifications' },
+  { v:'3', l:'Certifications' },
 ];
 
 const SKILLS = {
@@ -96,8 +96,9 @@ const PROJECTS = [
 ];
 
 const CERTS = [
-  { name:'Advanced Python with Django', issuer:'FITA Academy', file:'/certificate1.pdf' },
-  { name:'Complete Web Development Training Courses', issuer:'Infosys Springboard', file:'/certificate2.pdf' },
+  { name:'Data Analyst Certification',   issuer:'Infosys Springboard' },
+  { name:'Data Science Certification',   issuer:'TechnoHacks Edutech' },
+  { name:'Python with Django Framework', issuer:'FITA Academy' },
 ];
 
 /* ── Utils ── */
@@ -305,8 +306,8 @@ function Hero() {
         </div>
           </div>
           <div className="hidden md:flex justify-center items-center fade-up" style={{animationDelay:'.35s'}}>
-            <div className="rounded-full p-1.5 border-[3px] border-blue-500/40 shadow-xl shadow-blue-500/20 bg-white/70 dark:bg-slate-800/70">
-              <img src={smallpassImg} alt="Abishek A" className="w-44 h-44 lg:w-52 lg:h-52 rounded-full object-cover" />
+            <div className="rounded-[2rem] p-2 border-4 border-blue-500/30 shadow-2xl shadow-blue-500/20 bg-white/60 dark:bg-slate-800/60 rotate-2">
+              <img src={smallpassImg} alt="Abishek A" className="w-64 h-80 lg:w-72 lg:h-96 rounded-[1.5rem] object-cover" />
             </div>
           </div>
         </div>
@@ -326,10 +327,10 @@ function About() {
           <div className="flex gap-8 items-center">
             <div className="flex-1">
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                Aspiring Data Analyst and AI & Data Science graduate with a strong foundation in Excel, SQL, Python, and Power BI.
+                AI & Data Science graduate from Jeppiaar Institute of Technology with two internships and hands-on project experience in Excel, SQL, Python, and Power BI.
               </p>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                Familiar with data cleaning, exploratory data analysis, and dashboard creation through academic projects and internship learning. Eager to apply analytical skills and grow in a Data Analyst role.
+                Skilled in data cleaning, data manipulation, exploratory data analysis, and dashboard reporting. Currently seeking an entry-level <strong className="text-slate-800 dark:text-white">Data Analyst</strong> role.
               </p>
             </div>
           </div>
@@ -463,51 +464,45 @@ function Education() {
     <section id="education" ref={ref} className="reveal py-24">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <SLabel label="Education" title="Academic Background" />
-        <div className="grid md:grid-cols-2 gap-4 items-start">
-          <div className="rounded-2xl p-5 text-white shadow-xl shadow-blue-500/15" style={{background:'linear-gradient(135deg,#2563eb,#6366f1)'}}>
-            <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl flex-shrink-0">🎓</div>
-              <div>
-                <h3 className="font-bold text-base leading-tight">B.Tech Artificial Intelligence & Data Science</h3>
-                <p className="text-blue-200 text-xs mt-1">Jeppiaar Institute of Technology</p>
-                <p className="text-blue-200 text-xs">Chennai, Tamil Nadu</p>
-              </div>
-            </div>
-            <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
-              <div>
-                <p className="text-blue-200 text-xs font-semibold uppercase tracking-wider">Duration</p>
-                <p className="text-white font-bold">2022 – 2026</p>
-              </div>
-              <div className="text-right">
-                <p className="text-blue-200 text-xs font-semibold uppercase tracking-wider">CGPA</p>
-                <p className="text-white font-extrabold text-2xl">8.0 <span className="text-base font-normal text-blue-200">/ 10</span></p>
-              </div>
+
+        {/* Education card — first */}
+        <div className="rounded-2xl p-6 text-white shadow-2xl shadow-blue-500/20" style={{background:'linear-gradient(135deg,#2563eb,#6366f1)'}}>
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0">🎓</div>
+            <div>
+              <h3 className="font-bold text-lg leading-tight">B.Tech Artificial Intelligence & Data Science</h3>
+              <p className="text-blue-200 text-sm mt-1">Jeppiaar Institute of Technology</p>
+              <p className="text-blue-200 text-xs">Chennai, Tamil Nadu</p>
             </div>
           </div>
-          <div className="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/80 shadow-sm">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-base">🏆</div>
-              <h3 className="font-bold text-slate-900 dark:text-white">Certifications</h3>
+          <div className="mt-5 pt-4 border-t border-white/20 flex items-center justify-between">
+            <div>
+              <p className="text-blue-200 text-xs font-semibold uppercase tracking-wider">Duration</p>
+              <p className="text-white font-bold">2022 – 2026</p>
             </div>
-            <div className="space-y-4">
-              {CERTS.map((c, i) => (
-                <div key={i} className="rounded-md bg-[#fffdf7] p-2.5 border-2 border-amber-300 shadow-md dark:bg-slate-100">
-                  <div className="border border-amber-200 p-2">
-                    <div className="text-center border-b border-amber-200 pb-2 mb-2">
-                      <p className="text-[10px] font-bold tracking-[0.28em] text-amber-700 uppercase">Certificate</p>
-                      <p className="text-xs font-semibold text-slate-700 mt-1">{c.issuer}</p>
-                    </div>
-                    <div className="h-36 sm:h-40 bg-white overflow-hidden">
-                      <iframe src={c.file} title={c.name} className="w-full h-full" />
-                    </div>
-                    <p className="text-center text-[11px] font-semibold text-slate-700 mt-2">{c.name}</p>
-                  </div>
-                  <a href={c.file} target="_blank" rel="noreferrer" className="block text-center mt-2 py-2 text-xs font-bold text-blue-700 hover:text-blue-900 transition-all">
-                    View Full Certificate ↗
-                  </a>
+            <div className="text-right">
+              <p className="text-blue-200 text-xs font-semibold uppercase tracking-wider">CGPA</p>
+              <p className="text-white font-extrabold text-3xl">8.0 <span className="text-lg font-normal text-blue-200">/ 10</span></p>
+            </div>
+          </div>
+        </div>
+
+        {/* Certifications — displayed below Education */}
+        <div className="card-hover mt-6 bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-lg">🏆</div>
+            <h3 className="font-bold text-slate-900 dark:text-white">Certifications</h3>
+          </div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            {CERTS.map((c, i) => (
+              <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-100 dark:border-slate-700">
+                <span className="text-amber-500 mt-0.5 flex-shrink-0">⭐</span>
+                <div>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{c.name}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{c.issuer}</p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -864,4 +859,3 @@ export default function App() {
     </div>
   );
 }
-
