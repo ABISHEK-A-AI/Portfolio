@@ -463,17 +463,18 @@ function Education() {
     <section id="education" ref={ref} className="reveal py-24">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <SLabel label="Education" title="Academic Background" />
-        <div className="grid md:grid-cols-2 gap-4 items-start">
-          <div className="rounded-2xl p-5 text-white shadow-xl shadow-blue-500/15" style={{background:'linear-gradient(135deg,#2563eb,#6366f1)'}}>
+        <div className="space-y-6">
+          {/* 1. Education Card (Top) */}
+          <div className="rounded-2xl p-6 text-white shadow-xl shadow-blue-500/15" style={{background:'linear-gradient(135deg,#2563eb,#6366f1)'}}>
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-xl flex-shrink-0">🎓</div>
               <div>
-                <h3 className="font-bold text-base leading-tight">B.Tech Artificial Intelligence & Data Science</h3>
-                <p className="text-blue-200 text-xs mt-1">Jeppiaar Institute of Technology</p>
+                <h3 className="font-bold text-lg leading-tight">B.Tech Artificial Intelligence & Data Science</h3>
+                <p className="text-blue-200 text-sm mt-1">Jeppiaar Institute of Technology</p>
                 <p className="text-blue-200 text-xs">Chennai, Tamil Nadu</p>
               </div>
             </div>
-            <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
+            <div className="mt-5 pt-4 border-t border-white/20 flex items-center justify-between">
               <div>
                 <p className="text-blue-200 text-xs font-semibold uppercase tracking-wider">Duration</p>
                 <p className="text-white font-bold">2022 – 2026</p>
@@ -484,7 +485,9 @@ function Education() {
               </div>
             </div>
           </div>
-          <div className="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700/80 shadow-sm">
+
+          {/* 2. Certifications Card (Bottom) */}
+          <div className="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-base">🏆</div>
               <h3 className="font-bold text-slate-900 dark:text-white">Certifications</h3>
@@ -497,10 +500,10 @@ function Education() {
                       <p className="text-[10px] font-bold tracking-[0.28em] text-amber-700 uppercase">Certificate</p>
                       <p className="text-xs font-semibold text-slate-700 mt-1">{c.issuer}</p>
                     </div>
-                    <div className="h-36 sm:h-40 bg-white overflow-hidden">
+                    <div className="h-44 sm:h-52 bg-white overflow-hidden">
                       <iframe src={c.file} title={c.name} className="w-full h-full" />
                     </div>
-                    <p className="text-center text-[11px] font-semibold text-slate-700 mt-2">{c.name}</p>
+                    <p className="text-center text-xs font-semibold text-slate-700 mt-2">{c.name}</p>
                   </div>
                   <a href={c.file} target="_blank" rel="noreferrer" className="block text-center mt-2 py-2 text-xs font-bold text-blue-700 hover:text-blue-900 transition-all">
                     View Full Certificate ↗
