@@ -47,10 +47,10 @@ const EXP = [
   {
     role:'Machine Learning Intern', company:'Vcodez', period:'Sep 2025 – Jan 2026',
     points:[
-      'Built supervised & unsupervised ML models using Python & Scikit-learn',
-      'Improved performance via feature engineering & GridSearchCV tuning',
-      'Preprocessed large-scale datasets with Pandas & NumPy',
-      'Evaluated models using MSE, MAE, and F1-Score metrics',
+      'Assisted in collecting, organizing, and preparing datasets for analysis.',
+      'Used Pandas and NumPy for basic data cleaning and preprocessing.',
+      'Practised handling missing values and duplicate records.',
+      'Performed basic exploratory data analysis to understand dataset structure and patterns.',
     ]
   },
   {
@@ -96,9 +96,8 @@ const PROJECTS = [
 ];
 
 const CERTS = [
-  { name:'Data Analyst Certification',   issuer:'Infosys Springboard' },
-  { name:'Data Science Certification',   issuer:'TechnoHacks Edutech' },
-  { name:'Python with Django Framework', issuer:'FITA Academy' },
+  { name:'Advanced Python with Django', issuer:'FITA Academy', file:'/certificate1.pdf' },
+  { name:'Complete Web Development Training Courses', issuer:'Infosys Springboard', file:'/certificate2.pdf' },
 ];
 
 /* ── Utils ── */
@@ -306,8 +305,8 @@ function Hero() {
         </div>
           </div>
           <div className="hidden md:flex justify-center items-center fade-up" style={{animationDelay:'.35s'}}>
-            <div className="rounded-[2rem] p-2 border-4 border-blue-500/30 shadow-2xl shadow-blue-500/20 bg-white/60 dark:bg-slate-800/60 rotate-2">
-              <img src={smallpassImg} alt="Abishek A" className="w-64 h-80 lg:w-72 lg:h-96 rounded-[1.5rem] object-cover" />
+            <div className="rounded-full p-1.5 border-[3px] border-blue-500/40 shadow-xl shadow-blue-500/20 bg-white/70 dark:bg-slate-800/70">
+              <img src={smallpassImg} alt="Abishek A" className="w-44 h-44 lg:w-52 lg:h-52 rounded-full object-cover" />
             </div>
           </div>
         </div>
@@ -327,10 +326,10 @@ function About() {
           <div className="flex gap-8 items-center">
             <div className="flex-1">
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                AI & Data Science graduate from Jeppiaar Institute of Technology with two internships and hands-on project experience in Excel, SQL, Python, and Power BI.
+                Aspiring Data Analyst and AI & Data Science graduate with a strong foundation in Excel, SQL, Python, and Power BI.
               </p>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                Skilled in data cleaning, data manipulation, exploratory data analysis, and dashboard reporting. Currently seeking an entry-level <strong className="text-slate-800 dark:text-white">Data Analyst</strong> role.
+                Familiar with data cleaning, exploratory data analysis, and dashboard creation through academic projects and internship learning. Eager to apply analytical skills and grow in an entry-level <strong className="text-slate-800 dark:text-white">Data Analyst</strong> role.
               </p>
             </div>
           </div>
@@ -465,10 +464,10 @@ function Education() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <SLabel label="Education" title="Academic Background" />
 
-        {/* Education card — first */}
-        <div className="rounded-2xl p-6 text-white shadow-2xl shadow-blue-500/20" style={{background:'linear-gradient(135deg,#2563eb,#6366f1)'}}>
+        {/* Education appears first */}
+        <div className="rounded-2xl p-5 sm:p-6 text-white shadow-2xl shadow-blue-500/20 mb-10" style={{background:'linear-gradient(135deg,#2563eb,#6366f1)'}}>
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center text-2xl flex-shrink-0">🎓</div>
+            <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-xl flex-shrink-0">🎓</div>
             <div>
               <h3 className="font-bold text-lg leading-tight">B.Tech Artificial Intelligence & Data Science</h3>
               <p className="text-blue-200 text-sm mt-1">Jeppiaar Institute of Technology</p>
@@ -482,25 +481,43 @@ function Education() {
             </div>
             <div className="text-right">
               <p className="text-blue-200 text-xs font-semibold uppercase tracking-wider">CGPA</p>
-              <p className="text-white font-extrabold text-3xl">8.0 <span className="text-lg font-normal text-blue-200">/ 10</span></p>
+              <p className="text-white font-extrabold text-2xl">8.0 <span className="text-base font-normal text-blue-200">/ 10</span></p>
             </div>
           </div>
         </div>
 
-        {/* Certifications — displayed below Education */}
-        <div className="card-hover mt-6 bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700/80 shadow-sm">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-lg">🏆</div>
-            <h3 className="font-bold text-slate-900 dark:text-white">Certifications</h3>
+        {/* Certifications appear below education */}
+        <div>
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-xl">🏆</div>
+            <div>
+              <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Certifications</h3>
+              <p className="text-sm text-slate-500 dark:text-slate-400">Professional learning and course certificates</p>
+            </div>
           </div>
-          <div className="grid sm:grid-cols-2 gap-3">
+
+          <div className="grid grid-cols-1 gap-5">
             {CERTS.map((c, i) => (
-              <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 border border-slate-100 dark:border-slate-700">
-                <span className="text-amber-500 mt-0.5 flex-shrink-0">⭐</span>
-                <div>
-                  <p className="text-sm font-semibold text-slate-900 dark:text-white">{c.name}</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{c.issuer}</p>
+              <div key={i} className="rounded-2xl p-4 sm:p-5 bg-[#fffdf5] text-slate-800 border-[5px] border-double border-amber-500 shadow-lg shadow-amber-900/10">
+                <div className="border border-amber-300 p-3 sm:p-4 text-center">
+                  <p className="text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-amber-700">Certificate of Completion</p>
+                  <div className="my-3 h-px bg-amber-300" />
+                  <p className="text-xs text-slate-600">This certificate is awarded to</p>
+                  <p className="text-xl sm:text-2xl font-serif font-bold text-slate-900 my-2">Abishek A</p>
+                  <p className="text-xs text-slate-600">for successfully completing</p>
+                  <p className="font-bold text-sm sm:text-base mt-2">{c.name}</p>
+                  <p className="text-xs text-slate-600 mt-1">{c.issuer}</p>
+                  <div className="my-3 h-px bg-amber-300" />
+                  <div className="flex justify-center items-center gap-2 text-amber-700 text-xs font-semibold">
+                    <span>✦</span><span>Verified Learning Achievement</span><span>✦</span>
+                  </div>
                 </div>
+                <div className="mt-4 rounded-lg overflow-hidden border border-amber-200 bg-white">
+                  <iframe src={c.file} title={`${c.name} certificate preview`} className="w-full h-64" />
+                </div>
+                <a href={c.file} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center justify-center w-full px-4 py-2.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white text-sm font-semibold transition-colors">
+                  View Full Certificate ↗
+                </a>
               </div>
             ))}
           </div>
