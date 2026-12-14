@@ -20,22 +20,27 @@ const NAV = ['About','Skills','Experience','Projects','Education','Contact'];
 
 const STATS = [
   { v:'2', l:'Internships' },
-  { v:'3', l:'Projects' },
+  { v:'4', l:'Projects' },
   { v:'8.0', l:'CGPA' },
   { v:'3', l:'Certifications' },
 ];
 
 const SKILLS = {
-  'Programming':      ['Python','SQL (MySQL)'],
-  'Analytics & BI':   ['Power BI','DAX','Power Query','Excel','Dashboard Design'],
-  'Machine Learning': ['Scikit-Learn','Regression','Classification','Feature Engineering','GridSearchCV'],
-  'Libraries':        ['Pandas','NumPy','Matplotlib','Seaborn'],
-  'Concepts':         ['ETL Pipelines','Data Cleaning','Data Wrangling','Predictive Modeling','KPI Dashboards','Stakeholder Reporting'],
+  'Programming': ['Python', 'SQL'],
+  'Data Analysis': ['Data Cleaning', 'Data Manipulation', 'Exploratory Data Analysis (EDA)'],
+  'Visualization': ['Power BI', 'DAX', 'Power Query'],
+  'Excel': ['Pivot Tables', 'XLOOKUP', 'SUMIFS', 'Data Visualization'],
+  'Database': ['MySQL'],
+  'Python Libraries': ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
 };
 
 const SKILL_COLORS = {
-  'Programming':'blue','Analytics & BI':'violet','Machine Learning':'teal',
-  'Libraries':'amber','Concepts':'rose',
+  'Programming':'blue',
+  'Data Analysis':'violet',
+  'Visualization':'teal',
+  'Excel':'amber',
+  'Database':'rose',
+  'Python Libraries':'blue',
 };
 
 const EXP = [
@@ -61,22 +66,32 @@ const EXP = [
 
 const PROJECTS = [
   {
-    title:'HR & Workforce Intelligence Dashboard',
-    stack:['Power BI','DAX','Power Query','MySQL','Excel'],
-    desc:'Interactive dashboard tracking employee attrition, workforce demographics, and HR KPIs using advanced DAX measures and Power Query. Includes drill-through filters for department-level analysis.',
-    emoji:'📊', grad:'from-blue-500/15 to-indigo-500/15', border:'border-blue-200 dark:border-blue-800',
+    title:'Retail Sales Performance & Profitability Analysis',
+    stack:['Excel','Pivot Tables','XLOOKUP','SUMIFS'],
+    desc:'Analyzed revenue trends, product performance, and regional profitability using Excel Pivot Tables, XLOOKUP, and SUMIFS. Developed an interactive dashboard to visualize key sales performance indicators.',
+    link:'https://github.com/ABISHEK-A-AI/Retail-Sales-Performance-Analysis-Excel',
+    emoji:'📈', grad:'from-blue-500/15 to-indigo-500/15', border:'border-blue-200 dark:border-blue-800',
+  },
+  {
+    title:'Chennai Transport Management Analysis',
+    stack:['MySQL','SQL','JOINs','Subqueries'],
+    desc:'Analyzed Chennai transport-related data using SQL to extract meaningful insights. Applied JOINs, filtering, aggregation, GROUP BY, and subqueries to analyze transport records and generate reports.',
+    link:'https://github.com/ABISHEK-A-AI/Chennai-Transport-Management-Analysis',
+    emoji:'🚍', grad:'from-violet-500/15 to-purple-500/15', border:'border-violet-200 dark:border-violet-800',
   },
   {
     title:'Water Tanker Demand Prediction',
     stack:['Python','Pandas','Scikit-learn','Matplotlib'],
-    desc:'Multi-feature Linear Regression model forecasting daily water tanker demand using temperature, rainfall, population, and prior-day usage. Full ML pipeline from EDA to evaluation.',
-    emoji:'🤖', grad:'from-teal-500/15 to-cyan-500/15', border:'border-teal-200 dark:border-teal-800',
+    desc:'Built a multi-feature Linear Regression model forecasting daily water tanker demand using temperature, rainfall, population, and prior-day usage; evaluated with MAE and R². Visualized actual vs. predicted demand trends.',
+    link:'https://github.com/ABISHEK-A-AI/Water-Tanker-Demand-Prediction-Machine-Learning',
+    emoji:'💧', grad:'from-teal-500/15 to-cyan-500/15', border:'border-teal-200 dark:border-teal-800',
   },
   {
-    title:'Smart Home Electricity Monitor',
-    stack:['Python','ESP32','IoT Sensors','Mobile App'],
-    desc:'IoT-based smart energy monitoring with real-time electricity tracking, monthly bill prediction, anomaly detection for overcurrent/voltage alerts, and remote appliance control.',
-    emoji:'⚡', grad:'from-violet-500/15 to-purple-500/15', border:'border-violet-200 dark:border-violet-800',
+    title:'HR & Workforce Intelligence Dashboard',
+    stack:['Power BI','DAX','Power Query','MySQL','Excel'],
+    desc:'Designed an interactive dashboard tracking attrition, workforce demographics, and HR KPIs with DAX and Power Query. Built drill-through filters for department-level attrition and tenure analysis.',
+    link:'https://github.com/ABISHEK-A-AI/HR-dashboard-Analytics',
+    emoji:'📊', grad:'from-amber-500/15 to-orange-500/15', border:'border-amber-200 dark:border-amber-800',
   },
 ];
 
@@ -226,7 +241,9 @@ function Hero() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-cyan-500/3 dark:bg-cyan-500/5 rounded-full blur-3xl" />
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+        <div className="grid md:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
+          <div className="text-center md:text-left">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-900 text-green-700 dark:text-green-400 text-xs font-semibold uppercase tracking-wide fade-up" style={{animationDelay:'.1s'}}>
           <span className="w-2 h-2 rounded-full bg-green-500 pulse-dot" />
           Open to Opportunities
@@ -244,16 +261,16 @@ function Hero() {
         </div>
 
         <p className="text-base sm:text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mb-6 leading-relaxed fade-up" style={{animationDelay:'.4s'}}>
-          Transforming Data Into Actionable Insights Through Analytics,
-          Machine Learning, and Intelligent Solutions.
+          Turning raw data into meaningful insights through data analysis,
+          visualization, and clear reporting.
         </p>
 
-        <div className="flex items-center justify-center gap-1.5 text-sm text-slate-400 dark:text-slate-500 mb-10 fade-up" style={{animationDelay:'.45s'}}>
+        <div className="flex items-center justify-center md:justify-start gap-1.5 text-sm text-slate-400 dark:text-slate-500 mb-10 fade-up" style={{animationDelay:'.45s'}}>
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           Chennai, Tamil Nadu, India
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 mb-12 fade-up" style={{animationDelay:'.5s'}}>
+        <div className="flex flex-wrap justify-center md:justify-start gap-3 mb-12 fade-up" style={{animationDelay:'.5s'}}>
           <a href="mailto:michaelstalin84@gmail.com"
             className="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white rounded-xl shadow-lg shadow-blue-500/25"
             style={{background:'linear-gradient(135deg,#2563eb,#0ea5e9)'}}>
@@ -287,6 +304,13 @@ function Hero() {
             </div>
           ))}
         </div>
+          </div>
+          <div className="hidden md:flex justify-center items-center fade-up" style={{animationDelay:'.35s'}}>
+            <div className="rounded-[2rem] p-2 border-4 border-blue-500/30 shadow-2xl shadow-blue-500/20 bg-white/60 dark:bg-slate-800/60 rotate-2">
+              <img src={smallpassImg} alt="Abishek A" className="w-64 h-80 lg:w-72 lg:h-96 rounded-[1.5rem] object-cover" />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -303,14 +327,11 @@ function About() {
           <div className="flex gap-8 items-center">
             <div className="flex-1">
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-                AI & Data Science graduate from Jeppiaar Institute of Technology with two internships and three end-to-end projects spanning Machine Learning, SQL Analytics, Power BI Dashboarding, and IoT-based solutions.
+                AI & Data Science graduate from Jeppiaar Institute of Technology with two internships and hands-on project experience in Excel, SQL, Python, and Power BI.
               </p>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                Skilled in predictive modeling, ETL pipelines, data cleaning, KPI dashboard creation, and stakeholder reporting. Passionate about solving real-world problems using data-driven decision making and AI technologies. Currently seeking <strong className="text-slate-800 dark:text-white">Data Analyst or Data Science Intern</strong> roles.
+                Skilled in data cleaning, data manipulation, exploratory data analysis, and dashboard reporting. Currently seeking an entry-level <strong className="text-slate-800 dark:text-white">Data Analyst</strong> role.
               </p>
-            </div>
-            <div className="flex-shrink-0">
-              <img src={smallpassImg} alt="Abishek A" className="rounded-full w-48 h-48 object-cover shadow-md border-4 border-blue-500/30" />
             </div>
           </div>
         </div>
@@ -416,6 +437,11 @@ function Projects() {
                   </span>
                 ))}
               </div>
+              <a href={p.link} target="_blank" rel="noreferrer"
+                className="mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-all">
+                See Work
+                <span aria-hidden="true">↗</span>
+              </a>
             </div>
           ))}
         </div>
